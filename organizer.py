@@ -60,3 +60,20 @@ def organizza_cartella(percorso_cartella: str) -> None:
 
 # ESEGUI
 organizza_cartella("C:\\Users\\User\\Desktop\\DEV\\elementi")  # Sostituisci con il percorso della cartella da organizzare
+
+
+if __name__ == "__main__":
+    print("=== File Organizer ===")
+    percorso = input("Inserisci percorso cartella: ")
+    
+    # AGGIUNGI QUESTO:
+    if not os.path.exists(percorso):
+        print(f"❌ Errore: '{percorso}' non esiste!")
+        exit(1)
+    if not os.path.isdir(percorso):
+        print(f"❌ Errore: '{percorso}' non è una cartella!")
+        exit(1)
+    
+    print(f"\n📂 Organizzo: {percorso}\n")
+    organizza_cartella(percorso)
+    print("\n✅ Completato!")
